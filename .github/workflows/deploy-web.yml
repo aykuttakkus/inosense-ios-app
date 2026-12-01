@@ -1,0 +1,54 @@
+name: Deploy Web to GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'toolchain-versions.json'
+      - 'scripts/**'
+      - 'apps/unity/Packages/manifest.json'
+      - 'apps/unity/Packages/packages-lock.json'
+      - '.github/workflows/deploy-web.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: 'package.json'
+          cache: 'npm'
+      - name: Projede sabitlenen npm surumunu kur
+        run: |
+          npm_version=$(python3 -c 'import json; print(json.load(open("toolchain-versions.json"))["npm"]["version"])')
+          npm install --global "npm@$npm_version"
+      - name: Toolchain doğrulaması (web-ci kapsam)
+        run: bash scripts/verify-toolchain.sh --scope web-ci
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:web
+        env:
+          VITE_API_BASE_URL: https://inosense-pairing-api.aykuttakkus.workers.dev
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,50 @@
+{
+  "schema": "1",
+  "unity": {
+    "editor": "6000.3.8f1",
+    "urp": "17.3.0",
+    "note": "Paket yöneticisi lockfile'ları bu dosyayı kopyalamaz; bu kayıt yalnız paket yöneticisi kapsamı dışındaki araç/model sürümlerini tutar.",
+    "authoritative_files": [
+      "apps/unity/ProjectSettings/ProjectVersion.txt",
+      "apps/unity/Packages/manifest.json",
+      "apps/unity/Packages/packages-lock.json"
+    ]
+  },
+  "node": {
+    "version": "24.22.2",
+    "authoritative_files": [
+      "package.json"
+    ]
+  },
+  "npm": {
+    "version": "11.6.2",
+    "note": "npm ci ile kurulum yapılmalıdır; package-lock.json değişmemeli.",
+    "authoritative_files": [
+      "package.json"
+    ]
+  },
+  "xcode": {
+    "version": "26.6 (17F113)",
+    "swift_language_mode": "6.0",
+    "ios_deployment_target": "15.0",
+    "ios_simulator_validation": "arm64 destination kullanılmalıdır; x86_64 simulator MediaPipe binary'leri için geçerli değildir.",
+    "ios_build_script": "scripts/build-ios-simulator.sh",
+    "ios_build_note": "Makineye özgü simülatör UUID'si kullanılmaz; script mevcut arm64 iPhone simülatörünü otomatik seçer."
+  },
+  "mediapipe": {
+    "ios_tasks_version": "1.1.1",
+    "ios_binary_authoritative_file": "apps/ios/Package.swift",
+    "models": {
+      "hand_landmarker": {
+        "filename": "hand_landmarker.task",
+        "source_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+        "variant": "float16",
+        "version": "1",
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "copies": [
+          "apps/ios/App/hand_landmarker.task"
+        ]
+      }
+    }
+  }
+}

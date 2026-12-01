@@ -1,0 +1,27 @@
+name              = "inosense-pairing-api"
+main              = "src/worker.js"
+compatibility_date = "2026-10-16"
+
+[vars]
+# Production frontend'in tam origin'i; yol ve sondaki slash olmadan yazılır.
+WEB_ORIGIN = "http://localhost:5173"
+
+# D1 veritabanı bağlaması
+[[d1_databases]]
+binding        = "DB"
+database_name  = "inosense-pairing"
+# Yerel geliştirmede güvenli placeholder; production kopyasında gerçek D1 ID ile değiştir.
+database_id    = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Statik dosyalar (Swagger UI ve OpenAPI sözleşmesi)
+# run_worker_first = true: Worker tüm istekleri önce işler;
+# /docs ve /openapi.yaml rotaları worker içinde env.ASSETS üzerinden yanıt verir.
+[assets]
+directory        = "./public"
+binding          = "ASSETS"
+run_worker_first = true
+
+# HMAC_SECRET yerel testlerde .dev.vars dosyasından okunur (aşağıya bak)
+# Kendi Worker'inda `wrangler secret put HMAC_SECRET --config wrangler.personal.toml`
+# komutuyla secret olarak tanımlanmalı; düz metin TOML içine yazılmamalı.

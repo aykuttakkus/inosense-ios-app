@@ -1,0 +1,13 @@
+{
+  "$comment": "Tracking surumu ve float buffer yerlesiminin tek duzenlenebilir kaynagi. Platform sabitleri scripts/generate-tracking-contract.py tarafindan uretilir. JSON mesajlarinin tum alanlari bu manifestte tanimli degildir. Uretilen dosyalari elle duzenleme. wireLayout degisince protocolVersion artirilmalidir; aksi halde generator --check hata verir. Hand-only: yalniz iki el, arm alanlari ve trackingSchemaVersion yok.",
+  "protocolVersion": 2,
+  "wireLayout": {
+    "totalFloats": 254,
+    "handLandmarkCount": 21,
+    "handLandmarkStride": 3,
+    "hands": {
+      "left":  { "tracked": 0,   "normalizedLandmarks": 1,   "worldLandmarks": 64 },
+      "right": { "tracked": 127, "normalizedLandmarks": 128, "worldLandmarks": 191 }
+    }
+  }
+}

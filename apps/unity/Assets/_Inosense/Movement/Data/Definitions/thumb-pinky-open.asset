@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e7af4bba5b4ddb9ac0e3ae17cf7418, type: 3}
+  m_Name: thumb-pinky-open
+  m_EditorClassIdentifier: Inosense.Movement::Inosense.Movement.MovementDefinition
+  handSide: 1
+  jointAngleRules:
+  - jointId: 0
+    targetAngle: 27
+    minusTolerance: 6
+    plusTolerance: 6
+  - jointId: 1
+    targetAngle: 30
+    minusTolerance: 20
+    plusTolerance: 18
+  - jointId: 8
+    targetAngle: 40
+    minusTolerance: 20
+    plusTolerance: 19
+  - jointId: 9
+    targetAngle: 45
+    minusTolerance: 19
+    plusTolerance: 17
+  distanceRules:
+  - pointA: 4
+    pointB: 20
+    minRatio: 0
+    maxRatio: 0.32
+  fingerFlexionLimitRules:
+  - finger: 0
+    mcpMax: 17
+    pipMax: 12
+    dipMax: 32
+  - finger: 1
+    mcpMax: 19
+    pipMax: 20
+    dipMax: 13
+  - finger: 2
+    mcpMax: 24
+    pipMax: 16
+    dipMax: 11

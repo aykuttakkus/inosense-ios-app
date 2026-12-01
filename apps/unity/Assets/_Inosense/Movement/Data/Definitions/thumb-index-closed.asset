@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e7af4bba5b4ddb9ac0e3ae17cf7418, type: 3}
+  m_Name: thumb-index-closed
+  m_EditorClassIdentifier: Inosense.Movement::Inosense.Movement.MovementDefinition
+  handSide: 1
+  jointAngleRules:
+  - jointId: 0
+    targetAngle: 18
+    minusTolerance: 8
+    plusTolerance: 10
+  - jointId: 2
+    targetAngle: 63
+    minusTolerance: 15
+    plusTolerance: 8
+  - jointId: 3
+    targetAngle: 51
+    minusTolerance: 8
+    plusTolerance: 11
+  - jointId: 4
+    targetAngle: 85
+    minusTolerance: 13
+    plusTolerance: 9
+  - jointId: 5
+    targetAngle: 49
+    minusTolerance: 14
+    plusTolerance: 15
+  - jointId: 6
+    targetAngle: 88
+    minusTolerance: 16
+    plusTolerance: 8
+  - jointId: 7
+    targetAngle: 36
+    minusTolerance: 12
+    plusTolerance: 12
+  - jointId: 8
+    targetAngle: 72
+    minusTolerance: 21
+    plusTolerance: 11
+  - jointId: 9
+    targetAngle: 63
+    minusTolerance: 15
+    plusTolerance: 14
+  distanceRules:
+  - pointA: 4
+    pointB: 8
+    minRatio: 0
+    maxRatio: 0.35
+  fingerFlexionLimitRules: []

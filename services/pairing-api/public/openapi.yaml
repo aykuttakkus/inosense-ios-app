@@ -1,0 +1,458 @@
+openapi: "3.1.0"
+
+info:
+  title: Inosense Pairing API
+  version: "0.1.0"
+  description: |
+    Telefon ile web/Unity arasındaki eşleşme koordinasyonunu yönetir.
+    Kamera görüntüsü veya landmark verisi bu API üzerinden geçmez.
+
+servers:
+  - url: /
+    description: Yayınlandığı origin
+
+paths:
+
+  /health:
+    get:
+      summary: Servis sağlık durumunu sorgula
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: Servis istek kabul ediyor
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, version]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+                  version:
+                    type: string
+                    example: "0.1.0"
+
+  /v1/sessions:
+    post:
+      summary: Yeni oturum oluştur
+      description: |
+        Boş bir eşleşme oturumu başlatır. Web istemcisi bu yanıttaki pairingToken'ı
+        QR koda kodlar; telefon QR'ı okuyarak /join endpoint'ini çağırır.
+      operationId: createSession
+      security: []
+      responses:
+        "201":
+          description: Oturum oluşturuldu
+          headers:
+            Location:
+              schema:
+                type: string
+              description: Yeni oturumun URL'si
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateSessionResponse"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /v1/sessions/{sessionId}/join:
+    post:
+      summary: Telefon oturuma katıl
+      description: |
+        Telefon, QR'dan okuduğu pairingToken ile oturuma katılır.
+        Tek kullanımlıktır; aynı token ikinci kez kullanılamaz.
+      operationId: joinSession
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/sessionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinRequest"
+      responses:
+        "200":
+          description: Katılım başarılı
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JoinResponse"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/InvalidToken"
+        "404":
+          $ref: "#/components/responses/SessionNotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/SessionExpired"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+
+  /v1/sessions/{sessionId}/endpoint:
+
+    put:
+      summary: WebSocket endpoint kaydet
+      description: |
+        Telefon, WebSocket sunucusunun yerel ağdaki adresini ve portunu kaydeder.
+        İlk çağrı oturumu joined → ready durumuna taşır.
+        ready durumunda tekrar çağrılabilir (idempotent endpoint güncelleme).
+        active durumunda çağırma 409 döner.
+      operationId: registerEndpoint
+      security:
+        - phoneBearer: []
+      parameters:
+        - $ref: "#/components/parameters/sessionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EndpointRequest"
+      responses:
+        "204":
+          description: Endpoint kaydedildi
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "401":
+          $ref: "#/components/responses/InvalidToken"
+        "404":
+          $ref: "#/components/responses/SessionNotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/SessionExpired"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+
+  /v1/sessions/{sessionId}:
+    get:
+      summary: Oturum durumunu sorgula
+      description: |
+        Web istemcisi telefon endpoint'inin hazır olup olmadığını bu endpoint'i
+        polling yaparak öğrenir. Yanıt yapısı duruma göre değişir.
+      operationId: getSession
+      security:
+        - webBearer: []
+      parameters:
+        - $ref: "#/components/parameters/sessionId"
+      responses:
+        "200":
+          description: Oturum durumu
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetSessionResponse"
+        "401":
+          $ref: "#/components/responses/InvalidToken"
+        "404":
+          $ref: "#/components/responses/SessionNotFound"
+        "410":
+          $ref: "#/components/responses/SessionExpired"
+
+    delete:
+      summary: Oturumu kapat
+      description: |
+        Web veya telefon token'ıyla oturumu sonlandırır ve kaydı fiziksel olarak siler.
+        Silinen oturum için ikinci bir DELETE isteği 404 döner.
+      operationId: deleteSession
+      security:
+        - webBearer: []
+        - phoneBearer: []
+      parameters:
+        - $ref: "#/components/parameters/sessionId"
+      responses:
+        "204":
+          description: Oturum silindi
+        "401":
+          $ref: "#/components/responses/InvalidToken"
+        "404":
+          $ref: "#/components/responses/SessionNotFound"
+
+  /v1/sessions/{sessionId}/activate:
+    post:
+      summary: Oturumu aktif et
+      description: |
+        Web istemcisi telefona bağlandığında bu endpoint'i çağırır.
+        30 dakikalık aktif pencereyi başlatır. İdempotent: zaten active ise
+        mevcut zamanları döndürür.
+      operationId: activateSession
+      security:
+        - webBearer: []
+      parameters:
+        - $ref: "#/components/parameters/sessionId"
+      responses:
+        "200":
+          description: Oturum aktifleştirildi
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivateResponse"
+        "401":
+          $ref: "#/components/responses/InvalidToken"
+        "404":
+          $ref: "#/components/responses/SessionNotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/SessionExpired"
+
+components:
+
+  parameters:
+    sessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: UUID v4 biçiminde oturum kimliği
+
+  securitySchemes:
+    webBearer:
+      type: http
+      scheme: bearer
+      description: "Web istemci token'ı; wa1_ prefix'i ile başlar"
+    phoneBearer:
+      type: http
+      scheme: bearer
+      description: "Telefon token'ı; pa1_ prefix'i ile başlar"
+
+  schemas:
+
+    CreateSessionResponse:
+      type: object
+      required: [sessionId, pairingToken, webAccessToken, connectionToken, pairingExpiresAt]
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+        pairingToken:
+          type: string
+          description: "QR'a kodlanır; telefon bu token ile join yapar. Prefix: pt1_"
+          example: "pt1_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        webAccessToken:
+          type: string
+          description: "Web istemcisinin GET/activate/delete için kullandığı token. Prefix: wa1_"
+          example: "wa1_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        connectionToken:
+          type: string
+          description: "WebSocket hello mesajında gönderilir. Prefix: ct1_"
+          example: "ct1_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        pairingExpiresAt:
+          type: string
+          format: date-time
+          description: "Eşleşme penceresinin sona erme zamanı (oluşturma +5dk)"
+
+    ProtocolVersion:
+      type: integer
+      enum: [2]
+      description: "Wire protokol sürümü. Tek kaynak: contracts/tracking/contract.json (scripts/generate-tracking-contract.py üretir/doğrular). Elle değiştirme."
+
+    JoinRequest:
+      type: object
+      required: [pairingToken, platform, protocolVersion]
+      properties:
+        pairingToken:
+          type: string
+          description: "QR'dan okunan token. Prefix: pt1_"
+        platform:
+          type: string
+          enum: [ios]
+        protocolVersion:
+          $ref: "#/components/schemas/ProtocolVersion"
+
+    JoinResponse:
+      type: object
+      required: [phoneAccessToken, connectionTokenVerifier, pairingExpiresAt]
+      properties:
+        phoneAccessToken:
+          type: string
+          description: "Telefonun endpoint kaydı ve delete için kullandığı token. Prefix: pa1_"
+          example: "pa1_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        connectionTokenVerifier:
+          type: string
+          description: "WebSocket hello doğrulaması için SHA-256 verifier"
+        pairingExpiresAt:
+          type: string
+          format: date-time
+
+    EndpointRequest:
+      type: object
+      required: [host, port, scheme, protocolVersion]
+      properties:
+        host:
+          type: string
+          description: "Telefonun yerel IPv4 adresi (yalnızca RFC 1918 aralıkları)"
+          example: "192.168.1.5"
+        port:
+          type: integer
+          minimum: 1024
+          maximum: 65535
+          example: 9000
+        scheme:
+          type: string
+          enum: [ws]
+        protocolVersion:
+          $ref: "#/components/schemas/ProtocolVersion"
+
+    EndpointInfo:
+      type: object
+      required: [host, port, scheme, protocolVersion]
+      properties:
+        host:
+          type: string
+        port:
+          type: integer
+        scheme:
+          type: string
+        protocolVersion:
+          # Response alanı: enum kısıtı YOK. Ortak ProtocolVersion şeması sürüme bağlı enum
+          # taşıdığından buraya $ref verilmez; aksi halde response'a kısıt eklenip wire
+          # davranışı değişirdi (Spec-011 T005a kararı). Yalnız integer olarak korunur.
+          type: integer
+
+    GetSessionResponse:
+      oneOf:
+        - $ref: "#/components/schemas/SessionWaiting"
+        - $ref: "#/components/schemas/SessionJoined"
+        - $ref: "#/components/schemas/SessionReady"
+        - $ref: "#/components/schemas/SessionActive"
+      discriminator:
+        propertyName: status
+
+    SessionWaiting:
+      type: object
+      required: [status, pairingExpiresAt]
+      properties:
+        status:
+          type: string
+          enum: [waiting]
+        pairingExpiresAt:
+          type: string
+          format: date-time
+
+    SessionJoined:
+      type: object
+      required: [status, pairingExpiresAt]
+      properties:
+        status:
+          type: string
+          enum: [joined]
+        pairingExpiresAt:
+          type: string
+          format: date-time
+
+    SessionReady:
+      type: object
+      required: [status, pairingExpiresAt, endpoint]
+      properties:
+        status:
+          type: string
+          enum: [ready]
+        pairingExpiresAt:
+          type: string
+          format: date-time
+        endpoint:
+          $ref: "#/components/schemas/EndpointInfo"
+
+    SessionActive:
+      type: object
+      required: [status, activeStartedAt, activeExpiresAt, endpoint]
+      properties:
+        status:
+          type: string
+          enum: [active]
+        activeStartedAt:
+          type: string
+          format: date-time
+        activeExpiresAt:
+          type: string
+          format: date-time
+        endpoint:
+          $ref: "#/components/schemas/EndpointInfo"
+
+    ActivateResponse:
+      type: object
+      required: [status, activeStartedAt, activeExpiresAt]
+      properties:
+        status:
+          type: string
+          enum: [active]
+        activeStartedAt:
+          type: string
+          format: date-time
+        activeExpiresAt:
+          type: string
+          format: date-time
+          description: "activeStartedAt + tam 30 dakika"
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code]
+          properties:
+            code:
+              type: string
+              enum:
+                - invalid_request
+                - invalid_token
+                - session_not_found
+                - session_already_joined
+                - invalid_session_state
+                - session_expired
+                - unsupported_media_type
+                - service_unavailable
+                - not_found
+
+  responses:
+    InvalidRequest:
+      description: Geçersiz istek gövdesi veya parametresi
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    InvalidToken:
+      description: Token geçersiz veya eşleşmiyor
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    SessionNotFound:
+      description: Oturum bulunamadı
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Conflict:
+      description: Oturum durumu bu işleme izin vermiyor
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    SessionExpired:
+      description: Oturum süresi dolmuş
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UnsupportedMediaType:
+      description: Content-Type application/json olmalı
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ServiceUnavailable:
+      description: Veritabanı veya gizli anahtar yapılandırması eksik
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"

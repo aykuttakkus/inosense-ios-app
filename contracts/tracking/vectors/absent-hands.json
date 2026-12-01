@@ -1,0 +1,35 @@
+{
+  "description": "el yok; tüm tracked=0, buffer sıfır kalır",
+  "setup": [
+    {
+      "type": "stream_start",
+      "streamId": "v-ah-1"
+    }
+  ],
+  "message": {
+    "type": "mediapipe",
+    "protocolVersion": 2,
+    "streamId": "v-ah-1",
+    "sequence": 1,
+    "timestamp": 1000,
+    "leftHand": {
+      "detected": false
+    },
+    "rightHand": {
+      "detected": false
+    }
+  },
+  "assertions": [
+    {
+      "offset": 0,
+      "expected": 0.0,
+      "description": "sol el tracked=0"
+    },
+    {
+      "offset": 127,
+      "expected": 0.0,
+      "description": "sağ el tracked=0"
+    }
+  ],
+  "expectStale": false
+}

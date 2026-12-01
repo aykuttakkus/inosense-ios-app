@@ -1,0 +1,30 @@
+{
+  "name": "inosense-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": "24.22.2"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "npm run verify:contract && npm run lint:openapi && npm run test:components",
+    "verify:contract": "python3 scripts/generate-tracking-contract.py --check",
+    "lint:openapi": "redocly lint --extends recommended --skip-rule info-license --skip-rule operation-4xx-response services/pairing-api/public/openapi.yaml",
+    "test:components": "node --test apps/web/test/*.test.mjs services/pairing-api/test/sessions.test.js",
+    "test:backend": "node --test services/pairing-api/test/sessions.test.js",
+    "check:backend": "npm run lint:openapi && npm run test:backend",
+    "dev:web": "VITE_PROXY_API_BASE_URL=https://inosense-pairing-api.aykuttakkus.workers.dev vite apps/web --host",
+    "build:web": "vite build apps/web",
+    "dev:api": "wrangler dev --config services/pairing-api/wrangler.example.toml",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --config services/pairing-api/wrangler.example.toml"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.63.0",
+    "vite": "6.4.4",
+    "wrangler": "4.152.0"
+  }
+}

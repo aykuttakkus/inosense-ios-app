@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="MediaPipePlayModeTests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="MediaPipeEditModeTests.csproj" />
+  <Project Path="Inosense.MediaPipe.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>

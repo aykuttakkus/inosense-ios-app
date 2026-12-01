@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Inosense Bağlantı</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell" aria-live="polite">
+      <h1>Telefon bağlantısı</h1>
+      <button id="create-btn">Yeni QR oluştur</button>
+      <canvas id="qr-canvas" hidden></canvas>
+      <div id="loading-spinner" hidden></div>
+      <p id="status"></p>
+    </main>
+    <canvas id="unity-canvas"></canvas>
+    <div id="tracking-panel" hidden></div>
+    <div id="tracking-overlay" hidden></div>
+    <aside id="movement-rules-panel" aria-label="Aktif hareket kuralları" hidden></aside>
+    <script>
+      // Yeni Unity build için yalnız bu değeri değiştir; main.js loadUnity() tarafından okunur
+      window.UNITY_V = '20261130-a2539219';
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

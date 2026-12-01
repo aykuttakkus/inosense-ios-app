@@ -1,0 +1,320 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* App.swift */; };
+		AB0000000000000000000001 /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* PairingView.swift */; };
+		AB0000000000000000000002 /* PairingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* PairingModel.swift */; };
+		AB0000000000000000000003 /* SessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* SessionCoordinator.swift */; };
+		AB0000000000000000000004 /* QRScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* QRScanner.swift */; };
+		AB0000000000000000000005 /* LocalTrackingTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000005 /* LocalTrackingTransport.swift */; };
+		AB0000000000000000000006 /* TrackingMessageEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* TrackingMessageEncoder.swift */; };
+		AB0000000000000000000007 /* TrackingProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* TrackingProcessor.swift */; };
+		AB0000000000000000000008 /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000008 /* Camera.swift */; };
+		AB0000000000000000000009 /* HandTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* HandTracker.swift */; };
+		94CE283A3082EB68000370AB /* InosenseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 94CE28393082EB68000370AB /* InosenseCore */; };
+		B8D4F2A33C7E9B0500C1D2E3 /* MediaPipeTasksVision in Frameworks */ = {isa = PBXBuildFile; productRef = B8D4F2A23C7E9B0500C1D2E3 /* MediaPipeTasksVision */; };
+		C3D5E6F83082EB68000370AB /* hand_landmarker.task in Resources */ = {isa = PBXBuildFile; fileRef = C3D5E6F73082EB68000370AB /* hand_landmarker.task */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		200000000000000000000004 /* InosenseApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InosenseApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3D5E6F73082EB68000370AB /* hand_landmarker.task */ = {isa = PBXFileReference; lastKnownFileType = file; path = hand_landmarker.task; sourceTree = "<group>"; };
+		AA0000000000000000000001 /* PairingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* PairingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000003 /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* QRScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScanner.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* LocalTrackingTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTrackingTransport.swift; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* TrackingMessageEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingMessageEncoder.swift; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* TrackingProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingProcessor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* HandTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandTracker.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		300000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94CE283A3082EB68000370AB /* InosenseCore in Frameworks */,
+				B8D4F2A33C7E9B0500C1D2E3 /* MediaPipeTasksVision in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		400000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000002 /* App */,
+				400000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		400000000000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000001 /* App.swift */,
+				C3D5E6F73082EB68000370AB /* hand_landmarker.task */,
+				AC0000000000000000000001 /* Pairing */,
+				AC0000000000000000000002 /* Tracking */,
+				AC0000000000000000000003 /* Platform */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000001 /* Pairing */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000001 /* PairingView.swift */,
+				AA0000000000000000000002 /* PairingModel.swift */,
+				AA0000000000000000000003 /* SessionCoordinator.swift */,
+				AA0000000000000000000004 /* QRScanner.swift */,
+			);
+			path = Pairing;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000002 /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000005 /* LocalTrackingTransport.swift */,
+				AA0000000000000000000006 /* TrackingMessageEncoder.swift */,
+				AA0000000000000000000007 /* TrackingProcessor.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000003 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000008 /* Camera.swift */,
+				AA0000000000000000000009 /* HandTracker.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		400000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000004 /* InosenseApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		500000000000000000000001 /* InosenseApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 600000000000000000000002 /* Build configuration list for PBXNativeTarget "InosenseApp" */;
+			buildPhases = (
+				700000000000000000000001 /* Sources */,
+				300000000000000000000001 /* Frameworks */,
+				700000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = InosenseApp;
+			packageProductDependencies = (
+				94CE28393082EB68000370AB /* InosenseCore */,
+				B8D4F2A23C7E9B0500C1D2E3 /* MediaPipeTasksVision */,
+			);
+			productName = InosenseApp;
+			productReference = 200000000000000000000004 /* InosenseApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		800000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					500000000000000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = 600000000000000000000001 /* Build configuration list for PBXProject "InosenseApp" */;
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				tr,
+				Base,
+			);
+			mainGroup = 400000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				94CE28383082EB68000370AB /* XCLocalSwiftPackageReference "../ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 400000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				500000000000000000000001 /* InosenseApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		700000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3D5E6F83082EB68000370AB /* hand_landmarker.task in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		700000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* App.swift in Sources */,
+				AB0000000000000000000001 /* PairingView.swift in Sources */,
+				AB0000000000000000000002 /* PairingModel.swift in Sources */,
+				AB0000000000000000000003 /* SessionCoordinator.swift in Sources */,
+				AB0000000000000000000004 /* QRScanner.swift in Sources */,
+				AB0000000000000000000005 /* LocalTrackingTransport.swift in Sources */,
+				AB0000000000000000000006 /* TrackingMessageEncoder.swift in Sources */,
+				AB0000000000000000000007 /* TrackingProcessor.swift in Sources */,
+				AB0000000000000000000008 /* Camera.swift in Sources */,
+				AB0000000000000000000009 /* HandTracker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		900000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		900000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		900000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JB8V46KJ8V;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Inosense;
+				INFOPLIST_KEY_NSCameraUsageDescription = "QR kodu okutmak ve el hareketlerini algılamak için kamera erişimi gerekir.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Telefonun oyun ekranına bağlanması için yerel ağ erişimi gerekir.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aykutakkus.inosense;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		900000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JB8V46KJ8V;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Inosense;
+				INFOPLIST_KEY_NSCameraUsageDescription = "QR kodu okutmak ve el hareketlerini algılamak için kamera erişimi gerekir.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Telefonun oyun ekranına bağlanması için yerel ağ erişimi gerekir.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aykutakkus.inosense;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		600000000000000000000001 /* Build configuration list for PBXProject "InosenseApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900000000000000000000001 /* Debug */,
+				900000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		600000000000000000000002 /* Build configuration list for PBXNativeTarget "InosenseApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900000000000000000000003 /* Debug */,
+				900000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		94CE28383082EB68000370AB /* XCLocalSwiftPackageReference "../ios" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../ios;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		94CE28393082EB68000370AB /* InosenseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = InosenseCore;
+		};
+		B8D4F2A23C7E9B0500C1D2E3 /* MediaPipeTasksVision */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MediaPipeTasksVision;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 800000000000000000000001 /* Project object */;
+}

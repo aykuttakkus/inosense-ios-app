@@ -1,0 +1,7 @@
+{
+    "name": "Inosense.Movement.EditModeTests",
+    "references": ["Inosense.Movement", "Inosense.Tracking"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false,
+    "optionalUnityReferences": ["TestAssemblies"]
+}

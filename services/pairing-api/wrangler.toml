@@ -1,0 +1,17 @@
+name              = "inosense-pairing-api"
+main              = "src/worker.js"
+compatibility_date = "2026-10-16"
+
+[vars]
+WEB_ORIGIN = "https://aykuttakkus.github.io"
+
+[[d1_databases]]
+binding        = "DB"
+database_name  = "inosense-pairing-delivery"
+database_id    = "21260715-555c-438e-a013-d976cd9f4e18"
+migrations_dir = "migrations"
+
+[assets]
+directory        = "./public"
+binding          = "ASSETS"
+run_worker_first = true

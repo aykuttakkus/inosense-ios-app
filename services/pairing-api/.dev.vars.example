@@ -1,0 +1,5 @@
+# Bu dosyayı .dev.vars olarak kopyala ve değerleri doldur.
+# .dev.vars git'e eklenmez.
+
+# En az 32 bayt rastgele string; openssl rand -base64 32 ile üretebilirsin
+HMAC_SECRET=change-me-to-a-random-string-at-least-32-bytes-long!!
